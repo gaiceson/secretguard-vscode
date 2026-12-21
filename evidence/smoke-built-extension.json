@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-21T10:45:05.285Z",
+  "vsix": {
+    "file": "secretguard-1.0.0.vsix",
+    "bytes": 56970,
+    "files": [
+      "extension.vsixmanifest",
+      "[Content_Types].xml",
+      "extension/package.json",
+      "extension/readme.md",
+      "extension/LICENSE.txt",
+      "extension/changelog.md",
+      "extension/dist/secretguard-cli.js",
+      "extension/dist/extension.js",
+      "extension/assets/icon.png"
+    ],
+    "manifest": {
+      "id": "ohtoson.secretguard",
+      "version": "1.0.0",
+      "displayName": "SecretGuard — Real-time API Key & Secret Leak Blocker"
+    }
+  },
+  "bundle": {
+    "path": "extension/dist/extension.js",
+    "bytes": 100400,
+    "requires": [
+      "node:child_process",
+      "node:fs",
+      "node:fs/promises",
+      "node:https",
+      "node:path",
+      "node:util",
+      "vscode"
+    ],
+    "unminified": true,
+    "hasBanner": true
+  },
+  "cli": {
+    "path": "extension/dist/secretguard-cli.js",
+    "bytes": 39767,
+    "requires": [
+      "node:child_process",
+      "node:fs/promises",
+      "node:path",
+      "node:util"
+    ],
+    "hasShebang": true,
+    "unminified": true
+  },
+  "results": [
+    {
+      "name": "VSIX manifest carries publisher ohtoson, extension secretguard and version 1.0.0",
+      "pass": true
+    },
+    {
+      "name": "extension bundle only requires vscode + node builtins, is unminified and carries the policy banner",
+      "pass": true
+    },
+    {
+      "name": "CLI bundle only requires node builtins, starts with a shebang and is unminified",
+      "pass": true
+    },
+    {
+      "name": "Free: activate registers 15 commands, a Quick Fix provider and shows the Free status bar",
+      "pass": true
+    },
+    {
+      "name": "Free: opening a file with a secret publishes a diagnostic with a masked preview",
+      "pass": true
+    },
+    {
+      "name": "Free: Quick Fix code actions offer [REDACTED] and process.env.<NAME> replacements",
+      "pass": true
+    },
+    {
+      "name": "Free: Scan Current File and Scan Open Tabs report findings",
+      "pass": true
+    },
+    {
+      "name": "Free: Fix All Issues in Current File redacts every finding in the active file",
+      "pass": true
+    },
+    {
+      "name": "Free: Pro commands are gated with an upgrade prompt",
+      "pass": true
+    },
+    {
+      "name": "CLI: bundled secretguard-cli.js blocks staged secrets with masked output only",
+      "pass": true
+    },
+    {
+      "name": "Pro: license state is restored and the status bar shows SecretGuard Pro",
+      "pass": true
+    },
+    {
+      "name": "Pro: Scan Workspace finds the secret and paints problems diagnostics",
+      "pass": true
+    },
+    {
+      "name": "Pro: Scan Git Staged Changes reports the staged secret",
+      "pass": true
+    },
+    {
+      "name": "Pro: Install Pre-commit Guard writes the hook and a real git commit is blocked by it",
+      "pass": true
+    },
+    {
+      "name": "Pro: after redacting and re-staging, the guarded commit succeeds",
+      "pass": true
+    },
+    {
+      "name": "Pro: Export Security Audit Report writes Markdown and JSON reports",
+      "pass": true
+    },
+    {
+      "name": "Pro: Manage Custom Regex Rules adds a rule and the diagnostic engine uses it",
+      "pass": true
+    },
+    {
+      "name": "Pro: Open/Create .secretguardignore creates the template file",
+      "pass": true
+    },
+    {
+      "name": "Pro: Remove Pre-commit Guard removes the hook",
+      "pass": true
+    }
+  ],
+  "result": "PASS",
+  "passed": 19,
+  "total": 19
+}

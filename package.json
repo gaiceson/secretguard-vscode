@@ -1,0 +1,219 @@
+{
+  "name": "secretguard",
+  "displayName": "SecretGuard — Real-time API Key & Secret Leak Blocker",
+  "description": "Real-time detection of API keys, tokens and secrets as you type: squiggly warnings, one-click redaction, workspace and staged-change scans, a pre-commit secret guard and audit reports. Free core; optional Pro adds workspace scan, Git hook guard, ignore rules and reports.",
+  "version": "1.0.0",
+  "publisher": "ohtoson",
+  "author": {
+    "name": "Ohtoson"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0B1220",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "secret scanner",
+    "api key",
+    "git hook",
+    "privacy"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaiceson/secretguard-vscode.git"
+  },
+  "homepage": "https://github.com/gaiceson/secretguard-vscode",
+  "bugs": {
+    "url": "https://github.com/gaiceson/secretguard-vscode/issues"
+  },
+  "pricing": "Free",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "secretguard.scanCurrentFile",
+        "title": "Scan Current File",
+        "category": "SecretGuard",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "secretguard.scanOpenTabs",
+        "title": "Scan Open Tabs",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.fixAllInFile",
+        "title": "Fix All Issues in Current File",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.showMenu",
+        "title": "Open Menu",
+        "category": "SecretGuard",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "secretguard.activateLicense",
+        "title": "Activate Pro License…",
+        "category": "SecretGuard",
+        "icon": "$(key)"
+      },
+      {
+        "command": "secretguard.verifyLicense",
+        "title": "Verify License Now",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.removeLicense",
+        "title": "Remove License Key",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.openUpgrade",
+        "title": "Get Pro ($19 Lifetime)…",
+        "category": "SecretGuard",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "secretguard.scanWorkspace",
+        "title": "Scan Workspace (Pro)",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.scanStaged",
+        "title": "Scan Git Staged Changes (Pro)",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.installGitHook",
+        "title": "Install Pre-commit Guard (Pro)",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.removeGitHook",
+        "title": "Remove Pre-commit Guard (Pro)",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.editIgnoreFile",
+        "title": "Open/Create .secretguardignore (Pro)",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.manageCustomRules",
+        "title": "Manage Custom Regex Rules (Pro)",
+        "category": "SecretGuard"
+      },
+      {
+        "command": "secretguard.exportReport",
+        "title": "Export Security Audit Report (Pro)",
+        "category": "SecretGuard"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "secretguard.scanCurrentFile",
+          "group": "secretguard@1",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "secretguard.scanWorkspace",
+          "group": "secretguard@1",
+          "when": "explorerResourceIsRoot"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SecretGuard",
+      "properties": {
+        "secretguard.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time secret detection diagnostics in the editor."
+        },
+        "secretguard.entropyDetection": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Also flag high-entropy strings (possible unknown secrets) assigned to variables or properties."
+        },
+        "secretguard.entropyThreshold": {
+          "type": "number",
+          "default": 3.6,
+          "minimum": 2,
+          "maximum": 6,
+          "description": "Minimum Shannon entropy (bits per character) for the high-entropy detection rule."
+        },
+        "secretguard.maxFileSizeKB": {
+          "type": "number",
+          "default": 512,
+          "minimum": 16,
+          "maximum": 5120,
+          "description": "Files larger than this size (KB) are skipped by scans."
+        },
+        "secretguard.customRules": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "**Pro** — Custom regular-expression rules. Each item has `name`, `pattern` (a JavaScript regular expression without slashes) and `severity` (`error` or `warning`).",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "pattern"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Rule name shown in diagnostics and reports."
+              },
+              "pattern": {
+                "type": "string",
+                "description": "JavaScript regular expression source, for example corp_[A-Za-z0-9]{32}"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "error",
+                  "warning"
+                ],
+                "default": "warning"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "smoke": "node scripts/smoke-built-extension.cjs",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "compile": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

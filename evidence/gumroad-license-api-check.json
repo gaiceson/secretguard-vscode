@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-21T19:47:09+09:00",
+  "endpoint": "POST https://api.gumroad.com/v2/licenses/verify",
+  "product_id": "lBZzue4hhJ1LvcYE6du5rg==",
+  "license_key_sent": "00000000-00000000-00000000-00000000 (dummy key)",
+  "increment_uses_count": false,
+  "httpStatus": 404,
+  "response": {
+    "success": false,
+    "message": "That license does not exist for the provided product."
+  },
+  "publicPageStatus": 200,
+  "publicPageUrl": "https://gaiceson.gumroad.com/l/secretguard-pro",
+  "note": "Expected invalid-key answer for a dummy key — proves the product_id is live and wired to the license API."
+}
