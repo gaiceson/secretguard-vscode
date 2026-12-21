@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-21T19:59:11+09:00",
+  "query": "filterType=18 (publisher) value=ohtoson",
+  "extensions": [
+    {
+      "publisher": "ohtoson",
+      "extensionName": "contextpack",
+      "displayName": "ContextPack — AI Code Context & Token Bundler",
+      "shortDescription": "Right-click files or folders to copy an AI-ready context bundle: file tree, code blocks and estimated Claude/GPT token counts. Optional Pro unlocks secret masking, XML/JSON output, presets and prompt wrappers.",
+      "flags": "validated, public",
+      "publishedDate": "2026-12-21T04:04:45.167Z",
+      "lastUpdated": "2026-12-21T04:30:42.33Z",
+      "versions": [
+        {
+          "version": "1.0.3",
+          "flags": "validated",
+          "lastUpdated": "2026-12-21T04:30:42.33Z",
+          "targetPlatform": null
+        }
+      ],
+      "statistics": [
+        {
+          "install": 1.0
+        }
+      ]
+    },
+    {
+      "publisher": "ohtoson",
+      "extensionName": "secretguard-pro",
+      "displayName": "SecretGuard — Real-time API Key & Secret Leak Blocker",
+      "shortDescription": "Real-time detection of API keys, tokens and secrets as you type: squiggly warnings, one-click redaction, workspace and staged-change scans, a pre-commit secret guard and audit reports. Free core; optional Pro adds workspace scan, Git hook guard, ignore rules and reports.",
+      "flags": "validated, public",
+      "publishedDate": "2026-12-21T10:51:47.357Z",
+      "lastUpdated": "2026-12-21T10:55:59.663Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "flags": "validated",
+          "lastUpdated": "2026-12-21T10:55:59.663Z",
+          "targetPlatform": null
+        }
+      ],
+      "statistics": []
+    }
+  ]
+}

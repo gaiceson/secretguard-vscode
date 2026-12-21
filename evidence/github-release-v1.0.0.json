@@ -1,12 +1,14 @@
 {
-  "release_id": 491060082,
+  "release_id": 491064492,
   "html_url": "https://github.com/gaiceson/secretguard-vscode/releases/tag/v1.0.0",
   "tag": "v1.0.0",
   "name": "v1.0.0 — SecretGuard: Real-time API Key & Secret Leak Blocker",
-  "created_at": "2026-12-21T10:47:24Z",
+  "created_at": "2026-12-21T10:53:48Z",
+  "target_commitish": "main",
   "asset": {
     "name": "secretguard-1.0.0.vsix",
-    "size": 56970,
+    "size": 56974,
+    "digest": "sha256:b0fe7181a8f067c7c495ce1e5b0fe32436e3faac36ad0200970fff350df82724",
     "browser_download_url": "https://github.com/gaiceson/secretguard-vscode/releases/download/v1.0.0/secretguard-1.0.0.vsix"
   }
 }
