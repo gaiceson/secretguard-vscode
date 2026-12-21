@@ -1,5 +1,5 @@
 {
-  "name": "secretguard",
+  "name": "secretguard-pro",
   "displayName": "SecretGuard — Real-time API Key & Secret Leak Blocker",
   "description": "Real-time detection of API keys, tokens and secrets as you type: squiggly warnings, one-click redaction, workspace and staged-change scans, a pre-commit secret guard and audit reports. Free core; optional Pro adds workspace scan, Git hook guard, ignore rules and reports.",
   "version": "1.0.0",

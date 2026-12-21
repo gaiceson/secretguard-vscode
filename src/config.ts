@@ -3,7 +3,7 @@
  * Central product / licensing / network / scanning configuration.
  */
 
-export const EXTENSION_ID = "ohtoson.secretguard";
+export const EXTENSION_ID = "ohtoson.secretguard-pro";
 export const PRODUCT_NAME = "SecretGuard";
 export const PRODUCT_VERSION = "1.0.0";
 export const AUTHOR = "Ohtoson";

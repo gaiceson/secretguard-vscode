@@ -497,13 +497,13 @@ async function main() {
 
   console.log("SecretGuard built-VSIX smoke test");
 
-  await check("VSIX manifest carries publisher ohtoson, extension secretguard and version 1.0.0", () => {
-    assert.ok(manifestXml.includes('Id="secretguard"'));
+  await check("VSIX manifest carries publisher ohtoson, extension secretguard-pro and version 1.0.0", () => {
+    assert.ok(manifestXml.includes('Id="secretguard-pro"'));
     assert.ok(manifestXml.includes('Publisher="ohtoson"'));
     assert.ok(manifestXml.includes('Version="1.0.0"'));
-    assert.equal(report.vsix.manifest.id, "ohtoson.secretguard");
+    assert.equal(report.vsix.manifest.id, "ohtoson.secretguard-pro");
     assert.equal(pkg.publisher, "ohtoson");
-    assert.equal(pkg.name, "secretguard");
+    assert.equal(pkg.name, "secretguard-pro");
     assert.equal(pkg.version, "1.0.0");
     assert.ok(report.vsix.files.includes("extension/dist/extension.js"));
     assert.ok(report.vsix.files.includes("extension/dist/secretguard-cli.js"));

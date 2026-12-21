@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { GUMROAD_PRODUCT_ID, GUMROAD_PRODUCT_URL, OFFLINE_GRACE_MS, PRODUCT_VERSION } from "../src/config";
+import { EXTENSION_ID, GUMROAD_PRODUCT_ID, GUMROAD_PRODUCT_URL, OFFLINE_GRACE_MS, PRODUCT_VERSION } from "../src/config";
 
 const ROOT = path.resolve(__dirname, "..");
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
@@ -10,7 +10,8 @@ const extensionSource = fs.readFileSync(path.join(ROOT, "src/extension.ts"), "ut
 
 describe("manifest — package.json", () => {
   it("declares identity, publisher and license", () => {
-    expect(pkg.name).toBe("secretguard");
+    expect(pkg.name).toBe("secretguard-pro");
+    expect(EXTENSION_ID).toBe("ohtoson.secretguard-pro");
     expect(pkg.displayName).toContain("SecretGuard");
     expect(pkg.displayName).toContain("Secret Leak Blocker");
     expect(pkg.publisher).toBe("ohtoson");
